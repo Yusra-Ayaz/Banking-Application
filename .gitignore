@@ -1,0 +1,28 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling and editors
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+# Local databases and logs
+*.sqlite3
+*.db
+*.log
