@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     database_url: str = ""
     jwt_secret: str = ""
     jwt_expire_minutes: int = 60
+    cors_origins: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", extra="ignore"
@@ -27,6 +28,11 @@ class Settings(BaseSettings):
                 raise RuntimeError("DEBUG must be false in production.")
             if not self.jwt_secret:
                 raise RuntimeError("JWT_SECRET must be configured in production.")
+
+    @property
+    def allowed_cors_origins(self) -> list[str]:
+        """Return the explicit browser origins permitted to call the API."""
+        return [origin.strip().rstrip("/") for origin in self.cors_origins.split(",") if origin.strip()]
 
 
 @lru_cache

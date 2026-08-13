@@ -72,3 +72,9 @@ npm run build
 - The API does not enable cross-origin access by default. Serve the built frontend from the same trusted origin or configure an explicit allowlist at the deployment edge.
 - The development demo wallet is never seeded in production.
 - Build the deployable frontend with `npm run build`; the output is `frontend/dist`.
+
+### Railway and Vercel
+
+Railway uses `railway.toml` to start the API. Add a Railway PostgreSQL service and set the API service's `DATABASE_URL` to its `DATABASE_URL` reference. Set `APP_ENV=production`, `DEBUG=false`, a unique `JWT_SECRET`, `JWT_EXPIRE_MINUTES=60`, and `CORS_ORIGINS=https://banking-application-psi.vercel.app`. The API creates its required tables safely at startup and preserves existing rows.
+
+In Vercel, set `VITE_API_BASE_URL` to the public Railway API URL (without a trailing `/api`) and deploy with `frontend` as the project root.
